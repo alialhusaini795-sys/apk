@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SpotiAlpro - Ali Husaini</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <style>
+    body { background: #000; color: white; font-family: sans-serif; }
+    .tab-content { display: none; }
+    .active { display: flex; }
+    .active-nav { color: #1DB954 !important; }
+  </style>
+</head>
+<body class="h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="p-4 flex justify-between items-center border-b border-zinc-800">
+    <h1 class="font-bold text-lg">SpotiAlpro</h1>
+    <button onclick="showTab('account')" class="w-8 h-8 bg-zinc-800 rounded-full flex items-center justify-center">AL</button>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 overflow-y-auto pb-24">
+    <!-- Home Tab -->
+    <div id="tab-home" class="tab-content active flex-col p-4">
+      <h2 class="text-xl font-bold mb-4">Lagu untuk Ali Husaini</h2>
+      <div id="library" class="flex flex-col gap-3"></div>
+    </div>
+
+    <!-- Tab Akun -->
+    <div id="tab-account" class="tab-content flex-col p-4">
+      <h2 class="text-xl font-bold mb-4">Profil Ali Husaini</h2>
+      <button onclick="showTab('history')" class="p-4 bg-zinc-900 rounded-lg mb-2">Riwayat Mendengarkan</button>
+      <button onclick="showTab('liked')" class="p-4 bg-zinc-900 rounded-lg">Lagu Disukai</button>
+    </div>
+
+    <!-- Tab Riwayat -->
+    <div id="tab-history" class="tab-content flex-col p-4">
+      <h2 class="text-xl font-bold mb-4">Riwayat (Stack)</h2>
+      <div id="history-list" class="flex flex-col gap-2"></div>
+    </div>
+
+    <!-- Tab Liked -->
+    <div id="tab-liked" class="tab-content flex-col p-4">
+      <h2 class="text-xl font-bold mb-4">Lagu Disukai (Set)</h2>
+      <div id="liked-list" class="flex flex-col gap-2"></div>
+    </div>
+  </main>
+
+  <!-- Mini Player -->
+  <footer class="fixed bottom-16 w-full bg-zinc-900 p-3 flex items-center justify-between border-t border-zinc-800">
+    <div id="player-info">
+      <p id="song-title" class="text-sm font-bold">Pilih lagu...</p>
+    </div>
+    <div class="flex gap-4">
+      <button onclick="prevSong()"><i class="ph ph-skip-back-fill text-2xl"></i></button>
+      <button onclick="likeSong()"><i id="heart" class="ph ph-heart text-2xl"></i></button>
+      <button onclick="nextSong()"><i class="ph ph-skip-forward-fill text-2xl"></i></button>
+    </div>
+  </footer>
+
+  <!-- Nav -->
+  <nav class="fixed bottom-0 w-full bg-black border-t border-zinc-800 flex justify-around p-4">
+    <button onclick="showTab('home')" id="nav-home" class="active-nav"><i class="ph ph-house text-2xl"></i></button>
+    <button onclick="showTab('account')" id="nav-account"><i class="ph ph-user text-2xl"></i></button>
+  </nav>
+
+  <script>
+    const songs = [
+      { id: 1, title: "Hati-Hati di Jalan", artist: "Tulus" },
+      { id: 2, title: "Yellow", artist: "Coldplay" },
+      { id: 3, title: "Sempurna", artist: "Andra" }
+    ];
+
+    let history = [];
+    let liked = new Set();
+    let currentIdx = 0;
+
+    function showTab(id) {
+      document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+    }
+
+    function play(idx) {
+      currentIdx = idx;
+      let song = songs[idx];
+      document.getElementById('song-title').innerText = song.title;
+      history.unshift(song);
+    }
+
+    function likeSong() {
+      let id = songs[currentIdx].id;
+      if (liked.has(id)) {
+        liked.delete(id);
+        document.getElementById('heart').classList.remove('ph-fill');
+      } else {
+        liked.add(id);
+        document.getElementById('heart').classList.add('ph-fill');
+      }
+    }
+
+    // Render Awal
+    const lib = document.getElementById('library');
+    songs.forEach((s, i) => {
+      lib.innerHTML += `<div onclick="play(${i})" class="p-3 bg-zinc-900 rounded">${s.title}</div>`;
+    });
+  </script>
+</body>
+</html>
